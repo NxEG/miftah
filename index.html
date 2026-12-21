@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مِفتاح — مولّد كلمات مرور</title>
+<meta name="description" content="مِفتاح: ولّد كلمات مرور عشوائية آمنة على جهازك، بلا إنترنت وبلا تخزين، وشوف قوتها بالبت.">
+<meta name="theme-color" content="#1f2937">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <img src="icon.svg" alt="" width="36" height="36">
+  <div><h1>مِفتاح</h1><p class="tag">كلمات مرور على جهازك، بلا إنترنت</p></div>
+</header>
+<main>
+  <section class="card">
+    <div class="grid">
+      <label class="field">الطول
+        <input type="text" id="len" inputmode="numeric" value="١٦">
+      </label>
+      <label class="field">عدد كلمات المرور
+        <input type="text" id="count" inputmode="numeric" value="١">
+      </label>
+    </div>
+    <div class="opts">
+      <label class="chk"><input type="checkbox" id="lower" checked> حروف صغيرة</label>
+      <label class="chk"><input type="checkbox" id="upper" checked> حروف كبيرة</label>
+      <label class="chk"><input type="checkbox" id="digits" checked> أرقام</label>
+      <label class="chk"><input type="checkbox" id="symbols" checked> رموز</label>
+      <label class="chk"><input type="checkbox" id="noAmbiguous"> استبعاد الحروف المتشابهة (زي O و l والصفر والواحد)</label>
+    </div>
+    <button class="primary" id="gen">ولّد</button>
+    <p class="err" id="err" role="alert"></p>
+  </section>
+
+  <section class="card">
+    <h2>النتيجة</h2>
+    <p class="meta" id="meta">—</p>
+    <ul class="list" id="list"></ul>
+    <p class="hint">كلمات المرور بتتولد على جهازك وبتختفي لما تقفل الصفحة. مفيش تخزين ولا إرسال.</p>
+  </section>
+</main>
+<footer><p>مِفتاح — كل حاجة على جهازك. <a href="privacy.html">الخصوصية</a></p></footer>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "name": "مِفتاح — مولّد كلمات مرور",
+  "short_name": "مِفتاح",
+  "description": "كلمات مرور عشوائية آمنة على جهازك، مع قياس القوة بالبت. أوفلاين بلا حساب.",
+  "lang": "ar", "dir": "rtl", "start_url": "./", "scope": "./", "display": "standalone",
+  "background_color": "#f2f4f7", "theme_color": "#1f2937",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
