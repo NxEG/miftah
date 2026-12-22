@@ -39,3 +39,51 @@ footer a{color:var(--brand2)}
 /* ===== خط أحادي لكلمات المرور: JetBrains Mono (رخصة OFL في fonts/OFL-JetBrainsMono.txt) ===== */
 @font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:400;font-display:swap;src:url("jetbrains-mono-latin-400.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
 .list code{font-family:"JetBrains Mono","Readex Pro",ui-monospace,Menlo,Consolas,monospace;font-size:.95rem;letter-spacing:0}
+
+/* ============================================================
+   miftah — وضع داكن
+   يُلصق في آخر style.css كما هو. مش محتاج تعديل أي سطر قديم:
+   كل قاعدة هنا بنفس الأولوية أو أعلى، وجاية بعد القديمة فبتكسب.
+   ============================================================ */
+
+/* ١) توكنات الوضع الفاتح — القيم اللي كانت مكتوبة بالهارد */
+:root{
+  --surface:#f8fafc;
+  --on-brand:#eef1f5;
+  --on-brand2:#fff;
+  --badge-ink:#fff;
+  --brand-ink:var(--brand);
+  --link:var(--brand2);
+}
+
+/* ٢) استبدال الهارد كود بتوكنات */
+.top{color:var(--on-brand)}
+.primary{color:var(--on-brand2)}
+h2{color:var(--brand-ink)}
+.badge{color:var(--badge-ink)}
+.list li{background:var(--surface)}
+.list button{background:var(--card);color:var(--brand-ink)}
+input[type=text]{background:var(--card);color:var(--ink)}
+footer a{color:var(--link)}
+
+/* ٣) الوضع الداكن — اختيار يدوي */
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#14120f; --card:#1e1b17; --surface:#24201b; --line:#332d26;
+  --ink:#f6f1e9; --muted:#bdb3a6;
+  --brand-ink:#d5d4aa; --link:#c0bc6e; --badge-ink:#14120f;
+  --weak:#f0907f; --mid:#e8bf72; --good:#7ad3a6; --strong:#5ec9a0;
+}
+:root[data-theme="dark"] .top{border-bottom:1px solid var(--line)}
+
+/* ٤) الوضع الداكن — تابع للنظام، إلا لو المستخدم اختار فاتح بإيده */
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#14120f; --card:#1e1b17; --surface:#24201b; --line:#332d26;
+    --ink:#f6f1e9; --muted:#bdb3a6;
+    --brand-ink:#d5d4aa; --link:#c0bc6e; --badge-ink:#14120f;
+    --weak:#f0907f; --mid:#e8bf72; --good:#7ad3a6; --strong:#5ec9a0;
+  }
+  :root:not([data-theme="light"]) .top{border-bottom:1px solid var(--line)}
+}
